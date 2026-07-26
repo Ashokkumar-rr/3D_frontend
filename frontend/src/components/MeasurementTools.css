@@ -1,0 +1,129 @@
+.measurement-tools {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.measurement-tools__toolbar {
+  display: flex;
+  gap: 0.25rem;
+  background: rgba(26, 26, 46, 0.9);
+  padding: 0.5rem;
+  border-radius: 8px;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+}
+
+.measurement-tools__btn {
+  padding: 0.4rem 0.75rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.measurement-tools__btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.measurement-tools__btn--active {
+  background: rgba(74, 108, 247, 0.6);
+  border-color: #4a6cf7;
+  color: #ffffff;
+}
+
+.measurement-tools__btn--active:hover {
+  background: rgba(74, 108, 247, 0.8);
+}
+
+.measurement-tools__btn--clear {
+  margin-left: 0.5rem;
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.3);
+}
+
+.measurement-tools__btn--clear:hover {
+  background: rgba(255, 107, 107, 0.2);
+  border-color: rgba(255, 107, 107, 0.5);
+}
+
+.measurement-tools__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.measurement-tools__btn:focus-visible {
+  outline: 2px solid #4a6cf7;
+  outline-offset: 2px;
+}
+
+.measurement-tools__status {
+  background: rgba(26, 26, 46, 0.85);
+  color: #a0c4ff;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  max-width: fit-content;
+}
+
+.measurement-tools__results {
+  background: rgba(26, 26, 46, 0.9);
+  padding: 0.75rem;
+  border-radius: 8px;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  max-width: 280px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.measurement-tools__results-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a0a0b0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem 0;
+}
+
+.measurement-tools__results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.measurement-tools__result-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+}
+
+.measurement-tools__result-icon {
+  font-size: 0.9rem;
+}
+
+.measurement-tools__result-label {
+  font-family: 'Courier New', monospace;
+  font-weight: 500;
+}

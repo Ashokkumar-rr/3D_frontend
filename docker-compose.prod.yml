@@ -1,0 +1,57 @@
+# Production Docker Compose for 3D Build View
+# Uses COLMAP-based reconstruction engine for production-grade accuracy
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=backend
+      - RECONSTRUCTION_ENGINE=colmap
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - uploads_data:/app/instance/uploads
+      - models_data:/app/instance/models
+    depends_on:
+      - redis
+
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+    command: celery -A backend.tasks worker --loglevel=info
+    environment:
+      - FLASK_APP=backend
+      - RECONSTRUCTION_ENGINE=colmap
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - uploads_data:/app/instance/uploads
+      - models_data:/app/instance/models
+    depends_on:
+      - redis
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  uploads_data:
+  models_data:

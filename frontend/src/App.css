@@ -1,0 +1,192 @@
+/* App Layout Styles */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.app__header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #333;
+  background-color: #222;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.app__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.app__layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.app__sidebar {
+  width: 320px;
+  min-width: 280px;
+  border-right: 1px solid #333;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #1e1e1e;
+}
+
+/* Main content */
+.app__main {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.app__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-size: 1.125rem;
+}
+
+.app__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Upload section */
+.app__upload-section {
+  max-width: 600px;
+}
+
+/* Reconstruction section */
+.app__reconstruction-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.app__reconstruct-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #4a90d9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.app__reconstruct-btn:hover {
+  background-color: #357abd;
+}
+
+.app__reconstruct-btn:active {
+  background-color: #2a5f99;
+}
+
+.app__job-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 6px;
+  font-size: 0.875rem;
+}
+
+.app__job-status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.app__job-status-indicator[data-status="pending"] {
+  background-color: #f0ad4e;
+}
+
+.app__job-status-indicator[data-status="processing"] {
+  background-color: #5bc0de;
+  animation: pulse 1.5s infinite;
+}
+
+.app__job-status-indicator[data-status="failed"] {
+  background-color: #d9534f;
+}
+
+.app__polling-indicator {
+  color: #888;
+  font-style: italic;
+}
+
+/* Viewer section */
+.app__viewer-section {
+  flex: 1;
+  min-height: 500px;
+}
+
+.app__viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Measurement overlay positioned on top of the viewer */
+.app__measurement-overlay {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 10;
+}
+
+/* Animation for processing indicator */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app__layout {
+    flex-direction: column;
+  }
+
+  .app__sidebar {
+    width: 100%;
+    min-width: unset;
+    border-right: none;
+    border-bottom: 1px solid #333;
+    max-height: 300px;
+  }
+
+  .app__viewer-section {
+    min-height: 400px;
+  }
+
+  .app__viewer-container {
+    min-height: 400px;
+  }
+}

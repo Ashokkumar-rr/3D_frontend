@@ -1,0 +1,44 @@
+# Production Dockerfile for 3D Build View Backend
+# Uses COLMAP pipeline for production-grade reconstruction
+
+FROM colmap/colmap:latest
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    FLASK_APP=backend \
+    RECONSTRUCTION_ENGINE=colmap \
+    DEBIAN_FRONTEND=noninteractive
+
+# Install Python 3.11 and pip on top of COLMAP image
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3.11 \
+    python3.11-venv \
+    python3.11-dev \
+    python3-pip \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set python3.11 as default python
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
+    update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+
+# Set working directory
+WORKDIR /app
+
+# Copy setup.py first for dependency caching
+COPY setup.py .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir --break-system-packages -e . && \
+    pip install --no-cache-dir --break-system-packages opencv-python numpy open3d trimesh
+
+# Copy backend source code
+COPY . .
+
+# Expose Flask default port
+EXPOSE 5000
+
+# Run Flask production server (use gunicorn in real production)
+CMD ["python", "-m", "flask", "run", "--host=0.0.0.0", "--port=5000"]
